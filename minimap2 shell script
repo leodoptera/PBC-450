@@ -8,34 +8,43 @@ mkdir ~/PBC450_metagenomics
 #move into the new directory
 cd PBC450_metagenomics/
 
-#copys some files we will need
+#copy some files we will need
 #cp -r /data/Classes/2026/PBC450/phyloseq .
-# Commented out b/c we already did this with the kraken run, no need to do it again
+### Commented out b/c we already did this with the kraken run, so there’s no need to do it again
 
 #run the metagenomics nextflow pipeline on the 16S data
+### Since this is a pre-defined pipeline and I’m not a bioinformatics whiz (yet), I’m not aware of what every single line does, but overall, they’re different parameters for adjusting the run
 screen -L nextflow run epi2me-labs/wf-16s \
        --fastq /data/Classes/2026/PBC450/bluegrass_microbe_jam1/20261113_1006_MD-105906_FBG32207_e6ac6ef3/fastq_pass/ \
+   	### Specify input data
        --classifier minimap2  \ 
-       # Changed classifier for minimap2 run
+      ### Changed classifier for minimap2 run
        --database_set ncbi_16s_18s \
        --min_len 800 \
        --max_len 2000  \
+   	### Filtering for the specific results that we are interested in
        --out_dir minimap_results_16S \
-       # Changed out dir for minimap2 run
+       ### Changed out dir for minimap2 run
        -profile standard \
        --sample_sheet /data/Classes/2026/PBC450/bluegrass_microbe_jam1/20261113_1006_MD-105906_FBG32207_e6ac6ef3/samples_template16S.csv \
        --include_read_assignments
+ ### Specify name and format of output data
 
 #run the metagenomics nextflow pipeline on the ITS1 data
 screen -L nextflow run epi2me-labs/wf-16s \
        --fastq /data/Classes/2026/PBC450/bluegrass_microbe_jam1/20261113_1006_MD-105906_FBG32207_e6ac6ef3/fastq_pass/ \
+   	 ### Specify input data
        --classifier minimap2  \
-       # Changed classifier for minimap2 run
+       ### Changed classifier for minimap2 run
        --database_set ncbi_16s_18s_28s_ITS \
        --min_len 300 \
        --max_len 2000  \
+   	 ### Filtering for the specific results that we are interested in
        --out_dir minimap_results_ITS \
-       # Changed out dir for minimap2 run
+       ### Changed out dir for minimap2 run
        -profile standard \
        --sample_sheet /data/Classes/2026/PBC450/bluegrass_microbe_jam1/20261113_1006_MD-105906_FBG32207_e6ac6ef3/samples_templateITS.csv \
        --include_read_assignments
+       --sample_sheet /data/Classes/2026/PBC450/bluegrass_microbe_jam1/20261113_1006_MD-105906_FBG32207_e6ac6ef3/samples_template16S.csv \
+       --include_read_assignments
+ ### Specify name and format of output data
